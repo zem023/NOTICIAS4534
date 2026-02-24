@@ -1,0 +1,191 @@
+/*PALETA DE COLORES */
+:root {
+    --color-primario: #000000;
+    --color-secundario: #2563eb;
+    --color-acento: #111827;
+    --color-fondo: #f9fafb;
+    --color-texto: #1f2937;
+    --color-blanco: #ffffff;
+    --color-borde: #e5e7eb;
+}
+
+/* RESET PROFESIONAL */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* GENERAL */
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    line-height: 1.6;
+}
+
+/*HEADER*/
+header {
+    background: var(--color-primario);
+    color: var(--color-blanco);
+    padding: 25px 20px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+header h1 {
+    font-size: 28px;
+    letter-spacing: 1px;
+}
+
+/* MENÚ DE NAVEGACIÓN */
+.menu {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 15px;
+}
+
+.menu a {
+    color: var(--color-blanco);
+    text-decoration: none;
+    font-weight: 500;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+/* Línea animada inferior */
+.menu a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    left: 0;
+    bottom: -5px;
+    background-color: var(--color-secundario);
+    transition: width 0.3s ease;
+}
+
+.menu a:hover {
+    color: var(--color-secundario);
+}
+
+.menu a:hover::after {
+    width: 100%;
+}
+
+/*CONTENEDOR PRINCIPAL*/
+.contenedor-principal {
+    max-width: 1200px;
+    margin: 40px auto;
+    display: flex;
+    gap: 30px;
+    padding: 0 20px;
+}
+
+/*MAIN */
+main {
+    flex: 3;
+}
+
+/*ASIDE */
+aside {
+    flex: 1;
+    background: var(--color-blanco);
+    padding: 20px;
+    border-radius: 14px;
+    border: 1px solid var(--color-borde);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+}
+
+/*ARTÍCULOS */
+article {
+    background: var(--color-blanco);
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 16px;
+    border: 1px solid var(--color-borde);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+article:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+}
+
+article img {
+    width: 100%;
+    max-width: 450px;
+    height: auto;
+    margin-top: 15px;
+    border-radius: 12px;
+}
+
+/* TÍTULOS */
+article h3 {
+    color: var(--color-primario);
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+/* TEXTO*/
+article p {
+    font-size: 16px;
+    margin-top: 8px;
+}
+
+/* NOTICIA DESTACADA*/
+.destacada {
+    border: 2px solid var(--color-secundario);
+    background: #f1f5f9;
+    position: relative;
+}
+
+.destacada::before {
+    content: "DESTACADO";
+    position: absolute;
+    top: -12px;
+    left: 20px;
+    background: var(--color-secundario);
+    color: white;
+    padding: 4px 10px;
+    font-size: 12px;
+    border-radius: 20px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.destacada h3 {
+    font-size: 22px;
+}
+
+/* FOOTER*/
+footer {
+    background-color: var(--color-acento);
+    color: var(--color-blanco);
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+    font-size: 14px;
+}
+
+/*RESPONSIVE */
+@media (max-width: 768px) {
+
+    .contenedor-principal {
+        flex-direction: column;
+    }
+
+    .menu {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+}
